@@ -1,0 +1,31 @@
+<?php
+
+namespace Tests\Feature;
+
+// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ExampleTest extends TestCase
+{
+    /**
+     * A basic test example.
+     */
+    public function test_the_application_returns_a_successful_response(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_introductory_offer_uses_one_fixed_deadline_everywhere(): void
+    {
+        $deadline = config('marketing.introductory_offer_ends_at');
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $this->assertSame(
+            2,
+            substr_count($response->getContent(), 'data-countdown-deadline="'.$deadline.'"'),
+        );
+    }
+}
